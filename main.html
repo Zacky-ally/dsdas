@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no'
+        name='viewport' />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>DARK ROMANCE</title>
+    <meta name="description" content="DARK ROMANCE">
+    <meta property="og:title" content="DARK ROMANCE" />
+    <meta property="og:description" content="DARK ROMANCE">
+    <link rel="shortcut icon" type="image/x-icon" href="aaaa.jpg">
+    <link href="https://fonts.googleapis.com/css?family=Josefin+Sans:300,400,700" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            position: relative;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        button {
+            outline: none;
+            border: none;
+            font-size: 18px;
+            text-transform: uppercase;
+            margin: auto;
+            cursor: pointer;
+            letter-spacing: 2px;
+            color: rgb(2, 1, 1);
+        }
+
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.5;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .group {
+            width: 100%;
+            display: grid;
+            gap: 50px;
+            grid-template-columns: repeat(auto-fill, 300px);
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .autofill-btn {
+            display: block;
+            position: relative;
+            padding: 0.5em 2.2em;
+            font-size: 25px;
+            background: transparent;
+            cursor: pointer;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .autofill-btn span {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: -1;
+            border: 5px solid #000000;
+            text-align: center;
+        }
+
+        .autofill-btn span::before {
+            content: "";
+            position: absolute;
+            width: 8%;
+            height: 500%;
+            background: rgb(0, 0, 0);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-60deg);
+            transition: all 0.5s linear;
+        }
+
+        .autofill-btn:hover span::before {
+            transform: translate(-50%, -50%) rotate(-90deg);
+            width: 100%;
+            background: #000000;
+        }
+
+        .alone {
+            line-height: 85px;
+            color: #000000;
+            font-size: 30px;
+            font-weight: 700;
+            font-family: 'Lato', sans-serif;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #000000, #350000, #da0e0e8d);
+            /* -webkit-background-clip: text; */
+            -webkit-text-fill-color: transparent;
+            animation: animate 1.5s linear infinite;
+        }
+
+        @keyframes animate {
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="butn">
+        <button>
+            <span></span>
+        </button>
+    </div>
+    <video class="background-video" autoplay muted loop>
+            <source src="34.mp4" type="video/mp4">
+        </video>
+
+    <!-- partial:index.partial.html -->
+    <div class="wrapper">
+        <div class="inner">
+        </div>
+        <h2 style="color: #ffffff;">C.A.S 🖤<span id="jam">Loading...</span></h2>
+        <p>
+            <br>You would use your songs to say,
+            <br>The words you couldn't say, 
+            <br>And every word you sang was about you and me.
+        </p>
+        <audio autoplay loop>
+            <source
+            src="doodoobaabaa.co.za - You re All I Want - Cigarettes After Sex (320 KBps).mp3"
+            type="audio/mpeg">
+        </audio>
+        <br>
+        <br>
+        <div class="sleeve">
+            <br>
+            <h2 class="grar">YOU'RE</h2>
+            <div class="circle"></div>
+            <!-- <img src="qqq.jpg" class="dsa"> -->
+            <h2 class="gsas">All I WANT</h2>
+        </div>
+    </div>
+
+    <!-- partial -->
+    <script>
+        setInterval(() => {
+            var jamna = new Date().toLocaleTimeString('en-US', { timeZone: "Asia/Kuala_Lumpur" });
+            document.getElementById("jam").innerHTML = jamna
+        }, 1000);  
+    </script>
+</body>
+
+</html>

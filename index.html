@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavenly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+            padding-top: 120px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 1000px;
+        }
+        header h1 {
+            font-size: 4rem;
+            font-family: 'Great Vibes', cursive;
+            color: crimson;
+            text-shadow: 0 0 20px crimson, 0 0 40px crimson;
+            margin: 0;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        header p {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 2s ease-out 1s forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        button {
+            background: crimson;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            margin-top: 30px;
+            cursor: pointer;
+            font-style: italic;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s infinite;
+            transition: transform 0.4s ease, background 0.3s ease;
+        }
+
+        button:hover {
+            background: #8b0000;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 69, 0, 0.2), transparent);
+        }
+
+        footer {
+            text-align: center;
+            background: radial-gradient(circle, rgba(255, 69, 0, 0.2), transparent);
+            color: #000000;
+            padding: 10px;
+            font-size: 0.9rem;
+            top: 297px;
+            position: relative;
+        }
+
+        .background-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <video class="background-video" autoplay muted loop>
+            <source src="Red rose petals falling effect black background Free download overlay.mp4" type="video/mp4">
+        </video>
+    <header>
+        <canvas class="particles"></canvas>
+        <h1>Heavenly</h1>
+        <p>"Think I like you best when you're just with me And no one else."</p>
+        
+            <a href="main.html"><button>Touch</button></a>
+        </div>
+        <footer>
+            &copy; 2025 Heavenly Creations K.
+        </footer>
+        <script>
+            const canvas = document.querySelector('.particles');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particlesArray = [];
+            const numberOfParticles = 120;
+
+            class Particle {
+                constructor(x, y, size, speedX, speedY) {
+                    this.x = x;
+                    this.y = y;
+                    this.size = size;
+                    this.speedX = speedX;
+                    this.speedY = speedY;
+                    this.opacity = Math.random();
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.size > 0.2) this.size -= 0.02;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                particlesArray = [];
+                for (let i = 0; i < numberOfParticles; i++) {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const size = Math.random() * 5 + 1;
+                    const speedX = Math.random() * 1.5 - 0.75;
+                    const speedY = Math.random() * 1.5 - 0.75;
+                    particlesArray.push(new Particle(x, y, size, speedX, speedY));
+                }
+            }
+
+            function handleParticles() {
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                    particlesArray[i].draw();
+                    if (particlesArray[i].size <= 0.2) {
+                        particlesArray.splice(i, 1);
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                handleParticles();
+                requestAnimationFrame(animate);
+            }
+
+            initParticles();
+            animate();
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                initParticles();
+            });
+        </script>
+</body>
+
+</html>
